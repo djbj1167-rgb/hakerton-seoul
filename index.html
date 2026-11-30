@@ -33,6 +33,14 @@ a{color:inherit;text-decoration:none}
 .btn.green{background:var(--g);color:#fff}.btn.green:hover{background:var(--g2)}
 .facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px;padding-top:24px;border-top:1px solid rgba(255,255,255,.3)}
 .facts b{display:block;font-size:26px}.facts span{font-size:13.5px;opacity:.8}
+/* featured render */
+.feature{background:var(--bg);padding:72px 0 24px}
+.feature .frame{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.14);cursor:zoom-in;background:#ddd}
+.feature img{width:100%;max-height:78vh;object-fit:cover;display:block}
+.feature .pin{position:absolute;background:rgba(255,255,255,.92);color:var(--ink);font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.feature .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px;align-items:start}
+@media(max-width:820px){.feature .grid{grid-template-columns:1fr}.feature .pin{font-size:12px;padding:4px 10px}}
+.feature ul{margin:0;padding-left:20px;color:var(--mute)}
 /* sections */
 section.s{padding:96px 0}
 section.alt{background:var(--sand)}
@@ -109,7 +117,7 @@ footer{padding:30px 0;color:var(--mute);font-size:13px;text-align:center;backgro
 
 <header class="top" id="top"><div class="wrap">
   <a href="#" class="logo" id="brand">BRAND</a>
-  <nav class="menu"><a href="#about">소개</a><a href="#plan">평면도</a><a href="#gallery">이미지</a><a href="#materials">마감재</a><a href="#estimate">맞춤 견적</a></nav>
+  <nav class="menu"><a href="#living">거실</a><a href="#about">소개</a><a href="#plan">평면도</a><a href="#gallery">이미지</a><a href="#materials">마감재</a><a href="#estimate">맞춤 견적</a></nav>
   <a href="#contact" class="cta">상담 신청</a>
 </div></header>
 
@@ -126,6 +134,19 @@ footer{padding:30px 0;color:var(--mute);font-size:13px;text-align:center;backgro
   </div>
 </div></div>
 
+<section class="feature" id="living"><div class="wrap">
+  <div class="k">LIVING ROOM VIEW</div>
+  <h2 class="t">거실에서 바라본 첫인상</h2>
+  <div class="frame" onclick="openLb('images/living-nw-render.png','거실에서 북서쪽 창과 주방 카운터를 바라본 눈높이 렌더')">
+    <img src="images/living-nw-render.png" alt="거실에서 북서쪽 창과 오른쪽 주방 카운터를 바라본 눈높이 실사 렌더">
+    <span class="pin" style="left:22%;top:12%">북서쪽 창</span>
+    <span class="pin" style="right:6%;top:36%">주방 카운터</span>
+  </div>
+  <div class="grid">
+    <p class="lead" style="margin:0">모던한 화이트 벽과 밝은 오크톤 바닥, 낮의 자연광이 가득한 거실. 거실과 주방·식당이 벽 없이 이어져 시야가 넓게 열립니다.</p>
+    <ul><li>시점: 평면도 A의 거실 남쪽에서 북쪽을 바라본 눈높이(약 1.5m)</li><li>왼쪽: 북쪽 벽의 가로형 창 / 오른쪽: 주방 카운터</li><li>평면도에 없는 창·기둥·계단은 넣지 않았습니다.</li></ul>
+  </div>
+</div></section>
 <section class="s" id="about"><div class="wrap">
   <div class="k">ABOUT</div>
   <h2 class="t">집 한가운데 마당이 있으면,<br>일상이 달라집니다</h2>
@@ -247,6 +268,7 @@ $('#dimT tbody').innerHTML=rooms.map(r=>'<tr><td>'+r.n+'</td><td>'+fmt(r.w)+'</t
 const G=[
  ['plan','courtyard-plan','중정형 평면도','마당을 둘러싼 공간 배치',1],
  ['plan','elevations-section','입면도 · 단면도','거실 4면과 마당 단면(A-A\')',0],
+ ['view','living-nw-render','북서쪽 창과 주방 카운터','화이트·오크톤, 낮의 자연광',0],
  ['view','living-view','마당이 보이는 거실','전면 창으로 들어오는 자연광',1],
  ['view','living-3moods','거실 분위기 3종','웜 미니멀 · 모던 럭셔리 · 스칸디나비안',0],
  ['view','before-after','마감 전 · 후 비교','같은 자리, 달라진 공간',0],
