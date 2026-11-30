@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중정형 단층주택 · 치수표 · 물량 · 견적</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#222;--mute:#6b6b66;--line:#e3e0d8;--accent:#2f6f5e;--accent2:#d98c3f;--warn:#b4472f;--ok:#2f7d4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:28px 20px 12px;max-width:1100px;margin:auto}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;color:var(--mute)}
+nav{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav .in{max-width:1100px;margin:auto;display:flex;gap:4px;padding:8px 20px;overflow-x:auto}
+nav button{border:0;background:none;padding:9px 16px;border-radius:999px;font-size:15px;cursor:pointer;color:var(--mute);white-space:nowrap;font-family:inherit}
+nav button.on{background:var(--accent);color:#fff}
+main{max-width:1100px;margin:auto;padding:20px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+h2{margin:0 0 12px;font-size:19px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{background:#faf8f3;font-weight:600;color:#444}
+td.l,th.l{text-align:left;white-space:normal}
+tr.hl{background:#e9f3ef}
+tfoot td{font-weight:700;background:#faf8f3}
+input[type=number]{width:92px;padding:5px 7px;border:1px solid var(--line);border-radius:7px;text-align:right;font:inherit}
+input[type=number]:focus{outline:2px solid var(--accent);border-color:transparent}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.ok{background:#dff1e5;color:var(--ok)}.bad{background:#f8dcd5;color:var(--warn)}.pending{background:#f4ead8;color:#9a6a1d}
+.note{color:var(--mute);font-size:13.5px;margin-top:8px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.row label{font-size:14px;color:#444}
+.btn{border:1px solid var(--accent);color:var(--accent);background:#fff;padding:8px 14px;border-radius:9px;cursor:pointer;font:inherit;font-size:14px}
+.btn:hover{background:var(--accent);color:#fff}
+svg text{font-family:inherit}
+.room{fill:#fbfaf6;stroke:#222;stroke-width:3;cursor:pointer;transition:fill .15s}
+.room:hover,.room.hl{fill:#cfe6dd}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in}
+.gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.gallery figcaption{padding:12px 14px}
+.gallery b{display:block;margin-bottom:3px}
+.gallery span{color:var(--mute);font-size:13.5px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:20;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:84vh;border-radius:8px}
+#lb p{color:#fff;margin:12px 0 0;text-align:center}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.mat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.sw{height:46px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(0,0,0,.08)}
+.mat b{display:block}.mat span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.sum{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.kpi{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{color:var(--mute)}.kpi div{font-size:21px;font-weight:700}
+footer{max-width:1100px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);font-size:13px}
+@media print{nav,.btn,header p{display:none}section{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>중정형 단층주택 · 치수표 / 물량 / 견적</h1>
+  <p>시연용 평면도 A의 치수를 입력값으로 물량과 연습용 견적을 자동 계산하고, 중정형 주택 설계 이미지를 함께 모아 본 앱이에요.</p>
+</header>
+<nav><div class="in" id="tabs">
+  <button data-t="dim" class="on">① 평면도·치수표</button>
+  <button data-t="qty">② 물량 산출</button>
+  <button data-t="est">③ 견적서</button>
+  <button data-t="gal">④ 중정형 설계 이미지</button>
+  <button data-t="mat">⑤ 마감재</button>
+</div></nav>
+<main>
+
+<section id="dim" class="on">
+  <div class="grid2">
+    <div class="card">
+      <h2>시연용 평면도 A (치수는 입력값 반영)</h2>
+      <svg id="svg" viewBox="-700 -700 11600 8000" width="100%"></svg>
+      <p class="note">방을 눌러 보면 표에서 해당 행이 강조돼요. 표의 가로·세로를 수정하면 도면도 같이 바뀌어요. 단위 mm, 벽 두께 무시(안목치수 기준).</p>
+    </div>
+    <div class="card">
+      <h2>원본 도면 이미지</h2>
+      <img src="images/floorplan-source.png" alt="시연용 평면도 A" style="width:100%;border-radius:8px;cursor:zoom-in" onclick="openLb(this.src,'시연용 평면도 A 원본')">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>방별 치수표</h2>
+    <div class="scroll"><table id="dimTable">
+      <thead><tr><th>방 이름</th><th>가로(mm)</th><th>세로(mm)</th><th class="l">근거 치수선</th><th>상태</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="note">※ 거실과 주방·식당은 벽 없이 이어진 개방형 공간이라, 상단 치수선(4,500 / 2,700)으로 구역을 나눴어요.</p>
+  </div>
+
+  <div class="card">
+    <h2>가로 합계 검증</h2>
+    <div class="row"><label>도면 전체 가로(mm) <input type="number" id="totalW" value="10200" step="100"></label>
+    <label>도면 전체 세로(mm) <input type="number" id="totalH" value="6600" step="100" readonly style="background:#f3f1ea"></label></div>
+    <table id="chk"><thead><tr><th>구분</th><th>구성</th><th>합계(mm)</th><th>전체 가로</th><th>차이</th><th>결과</th></tr></thead><tbody></tbody></table>
+    <h2 style="margin-top:20px">확인 필요 항목</h2>
+    <table><tbody>
+      <tr><td>천장 높이</td><td class="l"><span class="badge pending">도면에 없음</span> 사용자 제시값 2,400mm 적용 (물량 탭에서 변경 가능)</td></tr>
+      <tr><td>방별 실제 면적</td><td class="l"><span class="badge pending">확인 필요</span> 벽체 두께·실제 경계 확인 필요</td></tr>
+      <tr><td>창문·문 개구부 크기</td><td class="l"><span class="badge pending">확인 필요</span></td></tr>
+      <tr><td>거실·주방 구획</td><td class="l"><span class="badge pending">확인 필요</span> 개방형 구조로 경계가 불명확</td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section id="qty">
+  <div class="card">
+    <div class="row">
+      <label>천장 높이(mm) <input type="number" id="ceil" value="2400" step="50"></label>
+      <span class="note" style="margin:0">바닥 = 가로 × 세로 · 천장 = 바닥 · 벽 = 둘레 × 천장 높이(문·창 공제 안 함) · 걸레받이 = 둘레</span>
+    </div>
+    <div class="scroll"><table id="qtyTable">
+      <thead><tr><th>방 이름</th><th>바닥(㎡)</th><th>천장(㎡)</th><th>벽(㎡)</th><th>걸레받이(m)</th></tr></thead>
+      <tbody></tbody><tfoot></tfoot>
+    </table></div>
+  </div>
+  <div class="card">
+    <h2>바닥 면적 검증</h2>
+    <table id="floorChk"><tbody></tbody></table>
+    <p class="note">각 방을 직사각형으로 보고 둘레를 각각 계산해서, 방 사이 공통 벽이 양쪽 방에 중복 포함돼요. 실제 발주용 물량은 벽체 중복과 개방형 구조를 따로 검토해야 해요.</p>
+  </div>
+</section>
+
+<section id="est">
+  <div class="sum">
+    <div class="kpi"><small>공급가액 합계</small><div id="kSup">-</div></div>
+    <div class="kpi"><small>부가세 10%</small><div id="kVat">-</div></div>
+    <div class="kpi"><small>총 견적금액</small><div id="kTot" style="color:var(--accent)">-</div></div>
+  </div>
+  <div class="card">
+    <h2>연습용 실내 마감공사 견적서</h2>
+    <div class="scroll"><table id="estTable">
+      <thead><tr><th>항목</th><th>수량</th><th>단위</th><th>단가(원)</th><th>금액(원)</th></tr></thead>
+      <tbody></tbody><tfoot></tfoot>
+    </table></div>
+    <p class="note">걸레받이 단가는 ‘미정’이라 합계에서 제외해요. 단가를 입력하면 자동으로 합계에 포함돼요. (연습용 단가)</p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="csv">CSV로 내려받기 (엑셀에서 열기)</button>
+      <button class="btn" onclick="window.print()">인쇄 / PDF 저장</button>
+    </div>
+  </div>
+</section>
+
+<section id="gal">
+  <p class="note" style="margin:0 0 12px">ChatGPT 대화에서 만든 25평 중정형 단층주택 이미지예요. 눌러서 크게 볼 수 있어요. 개념 이미지라 실시설계 도면은 아니에요.</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="mat">
+  <div class="card">
+    <h2>주요 마감재 (콘셉트)</h2>
+    <div class="mats" id="mats"></div>
+    <p class="note">실제 제품이 확정된 자재표가 아니라 이미지에 어울리는 콘셉트 마감재예요.</p>
+  </div>
+  <div class="card">
+    <h2>마감재 보드</h2>
+    <img src="images/materials-board.png" alt="마감재 보드" style="width:100%;border-radius:8px;cursor:zoom-in" onclick="openLb(this.src,'마감재 보드')">
+  </div>
+</section>
+
+</main>
+<footer>※ 이 앱의 수치는 ChatGPT 대화(평면도 치수표 작성)의 치수와 연습용 단가를 사용했어요. 시공·발주용으로 쓰기 전에 현장 확인이 필요해요.</footer>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbImg" alt=""><p id="lbCap"></p></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=(n,d=0)=>n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rooms=[
+ {n:'거실',row:0,w:4500,h:3600,b:'상단 가로 4,500 / 좌측 세로 3,600'},
+ {n:'주방·식당',row:0,w:2700,h:3600,b:'상단 가로 2,700 / 좌측 세로 3,600'},
+ {n:'침실1',row:0,w:3000,h:3600,b:'상단 가로 3,000 / 우측 세로 3,600'},
+ {n:'침실2',row:1,w:3300,h:3000,b:'하단 가로 3,300 / 좌측 세로 3,000'},
+ {n:'현관',row:1,w:1200,h:3000,b:'하단 가로 1,200 / 좌측 세로 3,000'},
+ {n:'욕실',row:1,w:2100,h:3000,b:'하단 가로 2,100 / 좌측 세로 3,000'},
+ {n:'침실3',row:1,w:3600,h:3000,b:'하단 가로 3,600 / 우측 세로 3,000'},
+];
+const price={floor:45000,wall:12000,ceil:10000,base:null};
+const mats=[
+ ['아이보리 실크벽지','#f1ead8','거실·침실 벽'],
+ ['내추럴 오크 강마루','#c9a273','거실·주방·침실 바닥'],
+ ['포세린 타일','#cfcfca','욕실·현관'],
+ ['블랙 알루미늄 창호','#2a2a2a','마당 쪽 대형 창'],
+ ['라이트 그레이 외장재','#b9bbbc','외벽'],
+ ['천장 간접조명','#fff2cf','거실·주방 천장'],
+];
+
+// ---- tabs
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  scrollTo(0,0);
+});
+
+// ---- dimension table
+function buildDimTable(){
+  $('#dimTable tbody').innerHTML=rooms.map((r,i)=>`<tr data-i="${i}">
+    <td><b>${r.n}</b></td>
+    <td><input type="number" data-i="${i}" data-k="w" value="${r.w}" step="100"></td>
+    <td><input type="number" data-i="${i}" data-k="h" value="${r.h}" step="100"></td>
+    <td class="l">${r.b}</td><td><span class="badge ok">확인</span></td></tr>`).join('');
+  $('#dimTable').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{rooms[inp.dataset.i][inp.dataset.k]=+inp.value||0;renderAll();});
+}
+
+function layout(){
+  const xs=[0,0];const out=[];
+  rooms.forEach(r=>{const x=xs[r.row];out.push({...r,x});xs[r.row]+=r.w;});
+  const h0=Math.max(...rooms.filter(r=>r.row==0).map(r=>r.h));
+  const h1=Math.max(...rooms.filter(r=>r.row==1).map(r=>r.h));
+  return {items:out.map(r=>({...r,y:r.row?h0:0})),h0,h1,w0:xs[0],w1:xs[1]};
+}
+
+function drawSvg(){
+  const L=layout();const W=Math.max(L.w0,L.w1),H=L.h0+L.h1;
+  let s=`<g stroke="#555" stroke-width="12" fill="none"><line x1="0" y1="-450" x2="${W}" y2="-450"/><line x1="0" y1="-500" x2="0" y2="-400"/><line x1="${W}" y1="-500" x2="${W}" y2="-400"/></g>
+  <text x="${W/2}" y="-490" text-anchor="middle" font-size="230" dy="-30">${fmt(W)}</text>`;
+  L.items.forEach((r,i)=>{
+    s+=`<rect class="room" data-i="${i}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>
+    <text x="${r.x+r.w/2}" y="${r.y+r.h/2-60}" text-anchor="middle" font-size="260" font-weight="700" pointer-events="none">${r.n}</text>
+    <text x="${r.x+r.w/2}" y="${r.y+r.h/2+260}" text-anchor="middle" font-size="200" fill="#6b6b66" pointer-events="none">${fmt(r.w)} × ${fmt(r.h)}</text>`;
+  });
+  s+=`<text x="-120" y="${L.h0/2}" text-anchor="middle" font-size="200" transform="rotate(-90 -120 ${L.h0/2})">${fmt(L.h0)}</text>
+      <text x="-120" y="${L.h0+L.h1/2}" text-anchor="middle" font-size="200" transform="rotate(-90 -120 ${L.h0+L.h1/2})">${fmt(L.h1)}</text>
+      <text x="${W+120}" y="${H+560}" text-anchor="end" font-size="200" fill="#888">N ↑</text>`;
+  $('#svg').setAttribute('viewBox',`-700 -800 ${W+1400} ${H+1700}`);
+  $('#svg').innerHTML=s;
+  $('#svg').querySelectorAll('.room').forEach(el=>el.onclick=()=>{
+    document.querySelectorAll('#dimTable tr').forEach(t=>t.classList.toggle('hl',t.dataset.i===el.dataset.i));
+    document.querySelectorAll('.room').forEach(x=>x.classList.toggle('hl',x===el));
+  });
+  return {L,W,H};
+}
+
+function renderCheck(L){
+  const T=+$('#totalW').value||0;
+  const rows=[[0,'위쪽 (거실+주방·식당+침실1)'],[1,'아래쪽 (침실2+현관+욕실+침실3)']].map(([row,label])=>{
+    const rs=rooms.filter(r=>r.row==row);const sum=rs.reduce((a,r)=>a+r.w,0);const d=sum-T;
+    return `<tr><td>${label}</td><td class="l">${rs.map(r=>fmt(r.w)).join(' + ')}</td><td>${fmt(sum)}</td><td>${fmt(T)}</td><td>${fmt(d)}</td>
+    <td><span class="badge ${d===0?'ok':'bad'}">${d===0?'일치':'불일치'}</span></td></tr>`;});
+  $('#chk tbody').innerHTML=rows.join('');
+  $('#totalH').value=L.h0+L.h1;
+}
+
+// ---- quantities
+let Q=null;
+function calcQty(){
+  const hc=(+$('#ceil').value||0)/1000;
+  const rows=rooms.map(r=>{
+    const w=r.w/1000,h=r.h/1000,fl=w*h,per=2*(w+h);
+    return {n:r.n,floor:fl,ceil:fl,wall:per*hc,base:per};
+  });
+  const t=rows.reduce((a,r)=>({floor:a.floor+r.floor,ceil:a.ceil+r.ceil,wall:a.wall+r.wall,base:a.base+r.base}),{floor:0,ceil:0,wall:0,base:0});
+  Q={rows,t};
+}
+function renderQty(L){
+  $('#qtyTable tbody').innerHTML=Q.rows.map(r=>`<tr><td>${r.n}</td><td>${fmt(r.floor,2)}</td><td>${fmt(r.ceil,2)}</td><td>${fmt(r.wall,2)}</td><td>${fmt(r.base,2)}</td></tr>`).join('');
+  $('#qtyTable tfoot').innerHTML=`<tr><td>합계</td><td>${fmt(Q.t.floor,2)}</td><td>${fmt(Q.t.ceil,2)}</td><td>${fmt(Q.t.wall,2)}</td><td>${fmt(Q.t.base,2)}</td></tr>`;
+  const tf=(Math.max(L.w0,L.w1)/1000)*((L.h0+L.h1)/1000);const d=Math.abs(tf-Q.t.floor);
+  $('#floorChk tbody').innerHTML=`<tr><td>방별 바닥 면적 합계</td><td>${fmt(Q.t.floor,2)} ㎡</td></tr>
+   <tr><td>전체 평면 면적 (${fmt(Math.max(L.w0,L.w1)/1000,1)} × ${fmt((L.h0+L.h1)/1000,1)} m)</td><td>${fmt(tf,2)} ㎡</td></tr>
+   <tr><td>차이</td><td>${fmt(d,2)} ㎡ <span class="badge ${d<0.005?'ok':'bad'}">${d<0.005?'검산 일치':'불일치'}</span></td></tr>`;
+}
+
+// ---- estimate
+let E=null;
+function calcEst(){
+  const q=n=>Math.round(n*100)/100;
+  const items=[
+    {n:'바닥재',q:q(Q.t.floor),u:'㎡',p:price.floor,k:'floor'},
+    {n:'벽지',q:q(Q.t.wall),u:'㎡',p:price.wall,k:'wall'},
+    {n:'천장지',q:q(Q.t.ceil),u:'㎡',p:price.ceil,k:'ceil'},
+    {n:'걸레받이',q:q(Q.t.base),u:'m',p:price.base,k:'base'},
+  ];
+  items.forEach(i=>i.amt=i.p==null?null:Math.round(i.q*i.p));
+  const sup=items.reduce((a,i)=>a+(i.amt||0),0);
+  const pend=items.filter(i=>i.p==null).length;
+  const vat=Math.round(sup*0.1);
+  E={items,sup,pend,vat,tot:sup+vat};
+}
+function renderEst(){
+  const tb=$('#estTable tbody');
+  tb.innerHTML=E.items.map(i=>`<tr><td>${i.n}</td><td>${fmt(i.q,2)}</td><td>${i.u}</td>
+   <td><input type="number" data-k="${i.k}" value="${i.p??''}" placeholder="미정" step="1000"></td>
+   <td>${i.amt==null?'<span class="badge pending">미정</span>':fmt(i.amt)}</td></tr>`).join('');
+  tb.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{price[inp.dataset.k]=inp.value===''?null:+inp.value;renderAll();});
+  $('#estTable tfoot').innerHTML=`
+   <tr><td colspan="4">합계 (공급가액) ${E.pend?`<span class="badge pending">미정 ${E.pend}건 제외</span>`:''}</td><td>${fmt(E.sup)}</td></tr>
+   <tr><td colspan="4">부가세 (10%)</td><td>${fmt(E.vat)}</td></tr>
+   <tr><td colspan="4">총 견적금액</td><td>${fmt(E.tot)}</td></tr>`;
+  $('#kSup').textContent=fmt(E.sup)+'원';$('#kVat').textContent=fmt(E.vat)+'원';$('#kTot').textContent=fmt(E.tot)+'원';
+}
+$('#csv').onclick=()=>{
+  const rows=[['항목','수량','단위','단가(원)','금액(원)'],...E.items.map(i=>[i.n,i.q.toFixed(2),i.u,i.p??'미정',i.amt??'미정']),
+   [`합계 (미정 ${E.pend}건 제외)`,'','','',E.sup],['부가세(10%)','','','',E.vat],['총 견적금액','','','',E.tot]];
+  const csv='\ufeff'+rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='연습용_실내마감공사_견적서.csv';a.click();
+};
+
+// ---- gallery / mats
+const gal=[
+ ['courtyard-plan','중정형 25평 평면도','마당을 중심으로 거실·주방·침실·욕실이 둘러싸는 개념 평면 (약 82.5㎡)'],
+ ['elevations-section','거실 4면 입면도 + 마당 단면도(A-A\')','천장 높이 2,400mm 반영'],
+ ['living-view','거실에서 마당을 본 실사','전면 유리창으로 마당 조망'],
+ ['living-3moods','거실 분위기 3종','웜 미니멀 / 모던 럭셔리 / 스칸디나비안'],
+ ['before-after','마감 전·후 비교','같은 카메라 위치에서 비교'],
+ ['aerial','지붕 제거 조감도','마당과 각 실의 연결 관계'],
+ ['materials-board','마감재 보드','벽지, 강마루, 타일, 창호 등'],
+];
+$('#gallery').innerHTML=gal.map(g=>`<figure onclick="openLb('images/${g[0]}.png','${g[1].replace(/'/g,'’')} — ${g[2]}')"><img loading="lazy" src="images/${g[0]}.png" alt="${g[1]}"><figcaption><b>${g[1]}</b><span>${g[2]}</span></figcaption></figure>`).join('');
+$('#mats').innerHTML=mats.map(m=>`<div class="mat"><div class="sw" style="background:${m[1]}"></div><b>${m[0]}</b><span>${m[2]}</span></div>`).join('');
+function openLb(src,cap){$('#lbImg').src=src;$('#lbCap').textContent=cap;$('#lb').classList.add('on');}
+
+function renderAll(){
+  const {L}=drawSvg();renderCheck(L);calcQty();renderQty(L);calcEst();renderEst();
+}
+$('#totalW').oninput=renderAll;$('#ceil').oninput=renderAll;
+buildDimTable();renderAll();
+</script>
+</body>
+</html>

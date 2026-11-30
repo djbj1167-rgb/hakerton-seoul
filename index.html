@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마당을 품은 25평 중정형 단층주택</title>
+<meta name="description" content="거실·주방·침실·욕실이 마당을 둘러싸는 25평 중정형 단층주택. 평면도, 실사 이미지, 마감재, 맞춤 견적까지 한 번에 확인하세요.">
+<style>
+:root{--ink:#1f2a26;--mute:#66706b;--bg:#faf8f4;--card:#fff;--line:#e6e1d7;--g:#2f5d4e;--g2:#234a3d;--sand:#efe7d8;--gold:#c58a3d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;transition:.25s;color:#fff}
+.top.solid{background:rgba(250,248,244,.95);backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.3px}
+.menu{display:flex;gap:26px;font-size:15px}
+.menu a{opacity:.9}.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.cta{background:var(--gold);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14.5px}
+@media(max-width:820px){.menu{display:none}}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(180deg,rgba(10,20,16,.35),rgba(10,20,16,.78)),url(images/aerial.png) center/cover}
+.hero .wrap{width:100%;padding-bottom:84px;padding-top:140px}
+.eyebrow{letter-spacing:3px;font-size:13px;opacity:.85;font-weight:600}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.18;margin:14px 0 18px;letter-spacing:-1.5px}
+.hero p{max-width:560px;font-size:18px;opacity:.92;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:14px 26px;border-radius:999px;font-size:16px}
+.btn.gold{background:var(--gold);color:#fff}.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn.green{background:var(--g);color:#fff}.btn.green:hover{background:var(--g2)}
+.facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px;padding-top:24px;border-top:1px solid rgba(255,255,255,.3)}
+.facts b{display:block;font-size:26px}.facts span{font-size:13.5px;opacity:.8}
+/* sections */
+section.s{padding:96px 0}
+section.alt{background:var(--sand)}
+.k{color:var(--g);font-weight:700;letter-spacing:2px;font-size:13px}
+h2.t{font-size:clamp(26px,4vw,40px);line-height:1.25;margin:8px 0 12px;letter-spacing:-1px}
+.lead{color:var(--mute);max-width:620px;margin:0 0 40px;font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.feat i{font-style:normal;font-size:28px}
+.feat h3{margin:10px 0 6px;font-size:19px}.feat p{margin:0;color:var(--mute);font-size:15.5px}
+/* plan */
+.plan{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start}
+@media(max-width:900px){.plan{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.room{fill:#fbfaf6;stroke:#27322d;stroke-width:3;cursor:pointer;transition:.15s}
+.room:hover{fill:#e3efe9}.room.on{fill:#bcdccf}
+svg text{font-family:inherit}
+.info h3{margin:0 0 4px;font-size:22px}
+.info .big{font-size:34px;font-weight:800;color:var(--g)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat div{background:var(--bg);border-radius:12px;padding:10px 14px}
+.stat small{color:var(--mute);display:block;font-size:12.5px}.stat b{font-size:17px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:700;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600}
+.zoomable{cursor:zoom-in}
+/* gallery */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:9px 18px;border-radius:999px;cursor:pointer;font:inherit;font-size:14.5px}
+.tabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.gal figure{margin:0;grid-column:span 4;position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#ddd}
+.gal figure.w{grid-column:span 8}
+@media(max-width:820px){.gal figure,.gal figure.w{grid-column:span 12}}
+.gal img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:34px 18px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.gal figcaption b{display:block}.gal figcaption span{font-size:13.5px;opacity:.85}
+/* mats */
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:26px}
+.mat{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.mat div{height:78px}.mat p{margin:0;padding:10px 14px}.mat b{display:block;font-size:15px}.mat span{font-size:12.5px;color:var(--mute)}
+/* estimate */
+.est{display:grid;grid-template-columns:1.1fr 1fr;gap:26px}
+@media(max-width:900px){.est{grid-template-columns:1fr}}
+.field{margin-bottom:18px}.field label{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--g)}
+.chk{display:flex;flex-direction:column;gap:8px}
+.chk label{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:500;cursor:pointer}
+.chk em{margin-left:auto;font-style:normal;color:var(--mute);font-size:13.5px}
+.total{background:var(--g2);color:#fff;border-radius:18px;padding:26px}
+.total .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15.5px}
+.total .grand{border:0;font-size:22px;font-weight:800;padding-top:16px}
+.total small{display:block;opacity:.75;margin-top:12px;font-size:12.5px;line-height:1.5}
+.tag{background:rgba(255,255,255,.18);border-radius:999px;padding:1px 10px;font-size:12px;margin-left:6px}
+.pr input{width:88px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;text-align:right;font:inherit}
+/* contact */
+.contact{background:var(--g2);color:#fff}
+.contact .lead{color:rgba(255,255,255,.78)}.contact .k{color:#e3c58f}
+.form{display:grid;gap:12px;max-width:640px}
+.form input,.form textarea,.form select{width:100%;padding:14px 16px;border-radius:12px;border:0;font:inherit;background:#fff;color:var(--ink)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.form .two{grid-template-columns:1fr}}
+.msg{margin-top:14px;background:rgba(255,255,255,.12);padding:14px 18px;border-radius:12px;display:none;white-space:pre-wrap;font-size:14.5px}
+footer{padding:30px 0;color:var(--mute);font-size:13px;text-align:center;background:var(--bg)}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(8,12,10,.92);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;padding:22px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-height:84vh;border-radius:10px}#lb p{color:#fff;margin:12px 0 0}
+</style>
+</head>
+<body>
+
+<header class="top" id="top"><div class="wrap">
+  <a href="#" class="logo" id="brand">BRAND</a>
+  <nav class="menu"><a href="#about">소개</a><a href="#plan">평면도</a><a href="#gallery">이미지</a><a href="#materials">마감재</a><a href="#estimate">맞춤 견적</a></nav>
+  <a href="#contact" class="cta">상담 신청</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">COURTYARD HOUSE · 25PY</div>
+  <h1>마당을 품은<br>25평 단층 주택</h1>
+  <p>거실, 주방, 침실, 욕실이 마당을 둘러싸는 중정형 설계. 어느 방에서든 하늘과 나무가 보이는 집을 제안합니다.</p>
+  <div class="btns"><a class="btn gold" href="#estimate">내 견적 계산해 보기</a><a class="btn ghost" href="#gallery">설계 이미지 보기</a></div>
+  <div class="facts">
+    <div><b>약 25평</b><span>82.5㎡ 목표 규모</span></div>
+    <div><b>단층 · 중정형</b><span>중앙 마당 중심 배치</span></div>
+    <div><b>천장 2.4m</b><span>기본 천장 높이</span></div>
+    <div><b>3가지 무드</b><span>인테리어 방향 제안</span></div>
+  </div>
+</div></div>
+
+<section class="s" id="about"><div class="wrap">
+  <div class="k">ABOUT</div>
+  <h2 class="t">집 한가운데 마당이 있으면,<br>일상이 달라집니다</h2>
+  <p class="lead">마당을 중심으로 모든 공간이 이어지는 구조라 채광과 환기가 좋고, 바깥 시선에서 자유로운 사생활을 확보할 수 있습니다.</p>
+  <div class="cols">
+    <div class="feat"><i>🌿</i><h3>마당이 보이는 거실</h3><p>전면 대형 창으로 마당을 바라보는 거실. 계절마다 다른 풍경이 인테리어가 됩니다.</p></div>
+    <div class="feat"><i>🏠</i><h3>한눈에 보이는 동선</h3><p>주방·식당, 침실, 욕실이 마당을 따라 순환해 이동 거리가 짧고 막힘이 없습니다.</p></div>
+    <div class="feat"><i>🎨</i><h3>취향에 맞는 마감</h3><p>웜 미니멀, 모던 럭셔리, 스칸디나비안. 같은 공간을 세 가지 분위기로 제안합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="s alt" id="plan"><div class="wrap">
+  <div class="k">FLOOR PLAN</div>
+  <h2 class="t">평면도로 공간을 확인하세요</h2>
+  <p class="lead">방을 눌러 면적과 치수를 확인할 수 있어요. 아래는 시연용 평면도 A(전체 10,200 × 6,600mm) 기준입니다.</p>
+  <div class="plan">
+    <div class="box"><svg id="svg" width="100%"></svg></div>
+    <div class="box info" id="info"></div>
+  </div>
+  <details class="box" style="margin-top:20px"><summary>방별 치수표 · 합계 검증 보기</summary>
+    <table id="dimT"><thead><tr><th>방</th><th>가로(mm)</th><th>세로(mm)</th><th>면적(㎡)</th></tr></thead><tbody></tbody></table>
+    <p style="font-size:14px;color:var(--mute)">위쪽 4,500 + 2,700 + 3,000 = 10,200mm, 아래쪽 3,300 + 1,200 + 2,100 + 3,600 = 10,200mm로 전체 가로와 일치합니다. 방별 바닥 합계 67.32㎡ = 10.2 × 6.6m.</p>
+    <img class="zoomable" src="images/floorplan-source.png" alt="시연용 평면도 A 원본" style="max-width:640px;margin-top:10px;border-radius:10px" onclick="openLb(this.src,'시연용 평면도 A 원본')">
+  </details>
+</div></section>
+
+<section class="s" id="gallery"><div class="wrap">
+  <div class="k">GALLERY</div>
+  <h2 class="t">완성된 모습을 미리 보세요</h2>
+  <p class="lead">설계 개념을 바탕으로 만든 이미지입니다. 이미지를 누르면 크게 볼 수 있어요.</p>
+  <div class="tabs" id="gtabs"></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="s alt" id="materials"><div class="wrap">
+  <div class="k">MATERIALS</div>
+  <h2 class="t">차분하고 오래가는 마감재</h2>
+  <p class="lead">따뜻한 아이보리 톤과 오크 바닥, 블랙 창호로 균형을 잡았습니다.</p>
+  <div class="mats" id="mats"></div>
+  <img class="zoomable" src="images/materials-board.png" alt="마감재 보드" loading="lazy" style="border-radius:18px;width:100%" onclick="openLb(this.src,'마감재 보드')">
+  <p style="color:var(--mute);font-size:13.5px">※ 콘셉트 마감재이며 실제 제품은 상담 후 확정됩니다.</p>
+</div></section>
+
+<section class="s" id="estimate"><div class="wrap">
+  <div class="k">ESTIMATE</div>
+  <h2 class="t">내 집 마감 견적, 바로 계산</h2>
+  <p class="lead">천장 높이와 포함할 공사를 고르면 예상 금액이 바로 나옵니다. 단가는 연습용이며 실제 견적은 상담 후 확정됩니다.</p>
+  <div class="est">
+    <div class="box">
+      <div class="field"><label>천장 높이: <span id="ceilV">2.40</span> m</label>
+        <input type="range" id="ceil" min="2200" max="3000" step="50" value="2400"></div>
+      <div class="field"><label>포함할 공사</label><div class="chk" id="items"></div></div>
+      <details><summary>단가 직접 수정하기</summary>
+        <table class="pr"><tbody id="prices"></tbody></table></details>
+    </div>
+    <div>
+      <div class="total" id="total"></div>
+      <div class="btns" style="margin-top:16px"><a href="#contact" class="btn green" id="toForm">이 견적으로 상담 신청</a><button class="btn" style="background:#fff;border:1px solid var(--line)" id="csv">CSV 저장</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s contact" id="contact"><div class="wrap">
+  <div class="k">CONTACT</div>
+  <h2 class="t">상담 신청</h2>
+  <p class="lead">연락처를 남겨 주시면 확인 후 안내드립니다. 위에서 계산한 견적은 자동으로 함께 전달돼요.</p>
+  <form class="form" id="form">
+    <div class="two"><input required name="name" placeholder="이름"><input required name="phone" placeholder="연락처 (010-0000-0000)" inputmode="tel"></div>
+    <div class="two"><select name="when"><option>시작 희망 시기: 미정</option><option>1개월 이내</option><option>3개월 이내</option><option>6개월 이내</option></select>
+      <select name="mood"><option>선호 분위기: 미정</option><option>웜 미니멀</option><option>모던 럭셔리</option><option>스칸디나비안</option></select></div>
+    <textarea name="note" rows="4" placeholder="궁금한 점이나 요청 사항을 적어 주세요"></textarea>
+    <button class="btn gold" type="submit">상담 신청하기</button>
+  </form>
+  <div class="msg" id="msg"></div>
+</div></section>
+
+<footer><div class="wrap"><span id="foot"></span><br>※ 이미지는 설계 개념을 표현한 것으로 실시공 결과와 다를 수 있으며, 견적은 연습용 단가 기준 예상 금액입니다.</div></footer>
+
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbImg" alt=""><p id="lbCap"></p></div>
+
+<script>
+/* ===== 여기만 수정하세요 ===== */
+const BRAND={name:'마당집 설계 스튜디오',phone:'',email:''};   // email을 넣으면 상담 신청이 메일로 전송됩니다
+/* ============================= */
+const $=s=>document.querySelector(s),fmt=(n,d=0)=>n.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+$('#brand').textContent=BRAND.name;document.title=BRAND.name+' · 25평 중정형 단층주택';
+$('#foot').textContent='© '+new Date().getFullYear()+' '+BRAND.name+(BRAND.phone?' · '+BRAND.phone:'')+(BRAND.email?' · '+BRAND.email:'');
+addEventListener('scroll',()=>$('#top').classList.toggle('solid',scrollY>60));
+
+/* lightbox */
+function openLb(src,cap){$('#lbImg').src=src;$('#lbCap').textContent=cap;$('#lb').classList.add('on')}
+
+/* plan */
+const rooms=[
+ {n:'거실',row:0,w:4500,h:3600,d:'마당을 바라보는 가족 공간'},
+ {n:'주방·식당',row:0,w:2700,h:3600,d:'거실과 이어지는 개방형 공간'},
+ {n:'침실1',row:0,w:3000,h:3600,d:'가장 넓은 침실'},
+ {n:'침실2',row:1,w:3300,h:3000,d:'현관 옆 독립 침실'},
+ {n:'현관',row:1,w:1200,h:3000,d:'출입 동선의 시작'},
+ {n:'욕실',row:1,w:2100,h:3000,d:'주방과 가까운 위치'},
+ {n:'침실3',row:1,w:3600,h:3000,d:'남측 창이 있는 침실'},
+];
+const PY=3.3058,H0=3600,W=10200,H=6600;let x=[0,0];
+rooms.forEach(r=>{r.x=x[r.row];r.y=r.row?H0:0;x[r.row]+=r.w;r.area=r.w*r.h/1e6;r.per=2*(r.w+r.h)/1000});
+$('#svg').setAttribute('viewBox','-600 -700 '+(W+1200)+' '+(H+1500));
+$('#svg').innerHTML='<line x1="0" y1="-420" x2="'+W+'" y2="-420" stroke="#888" stroke-width="12"/><text x="'+W/2+'" y="-500" text-anchor="middle" font-size="230" fill="#666">'+fmt(W)+' mm</text>'+
+ rooms.map((r,i)=>'<rect class="room" data-i="'+i+'" x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'"/><text x="'+(r.x+r.w/2)+'" y="'+(r.y+r.h/2)+'" text-anchor="middle" font-size="270" font-weight="700" pointer-events="none">'+r.n+'</text><text x="'+(r.x+r.w/2)+'" y="'+(r.y+r.h/2+300)+'" text-anchor="middle" font-size="210" fill="#777" pointer-events="none">'+fmt(r.area,1)+'㎡</text>').join('')+
+ '<text x="'+(W+500)+'" y="'+(H+450)+'" text-anchor="end" font-size="210" fill="#888">N ↑</text>';
+function show(i){
+  const r=rooms[i];document.querySelectorAll('.room').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+  $('#info').innerHTML='<small style="color:var(--mute)">선택한 공간</small><h3>'+r.n+'</h3><p style="color:var(--mute);margin:0 0 8px">'+r.d+'</p><div class="big">'+fmt(r.area,2)+'㎡ <span style="font-size:16px;color:var(--mute)">약 '+fmt(r.area/PY,1)+'평</span></div>'+
+  '<div class="stat"><div><small>가로 × 세로</small><b>'+fmt(r.w)+' × '+fmt(r.h)+'mm</b></div><div><small>둘레</small><b>'+fmt(r.per,1)+' m</b></div></div>';
+}
+document.querySelectorAll('.room').forEach(e=>e.onclick=()=>show(+e.dataset.i));show(0);
+$('#dimT tbody').innerHTML=rooms.map(r=>'<tr><td>'+r.n+'</td><td>'+fmt(r.w)+'</td><td>'+fmt(r.h)+'</td><td>'+fmt(r.area,2)+'</td></tr>').join('')+
+ '<tr><td><b>합계</b></td><td></td><td></td><td><b>'+fmt(rooms.reduce((a,r)=>a+r.area,0),2)+'</b></td></tr>';
+
+/* gallery */
+const G=[
+ ['plan','courtyard-plan','중정형 평면도','마당을 둘러싼 공간 배치',1],
+ ['plan','elevations-section','입면도 · 단면도','거실 4면과 마당 단면(A-A\')',0],
+ ['view','living-view','마당이 보이는 거실','전면 창으로 들어오는 자연광',1],
+ ['view','living-3moods','거실 분위기 3종','웜 미니멀 · 모던 럭셔리 · 스칸디나비안',0],
+ ['view','before-after','마감 전 · 후 비교','같은 자리, 달라진 공간',0],
+ ['plan','aerial','지붕 제거 조감도','마당과 방의 연결 관계',1],
+];
+const GT=[['all','전체'],['view','실사 이미지'],['plan','도면 · 조감']];let gf='all';
+function drawG(){
+ $('#gtabs').innerHTML=GT.map(t=>'<button class="'+(gf===t[0]?'on':'')+'" data-f="'+t[0]+'">'+t[1]+'</button>').join('');
+ $('#gtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{gf=b.dataset.f;drawG()});
+ $('#gal').innerHTML=G.filter(g=>gf==='all'||g[0]===gf).map(g=>'<figure class="'+(g[4]?'w':'')+'" onclick="openLb(\'images/'+g[1]+'.png\',\''+g[2]+' — '+g[3]+'\')"><img loading="lazy" src="images/'+g[1]+'.png" alt="'+g[2]+'"><figcaption><b>'+g[2]+'</b><span>'+g[3]+'</span></figcaption></figure>').join('');
+}drawG();
+
+/* materials */
+$('#mats').innerHTML=[['아이보리 실크벽지','#f1ead8','거실·침실'],['내추럴 오크 강마루','#c9a273','거실·주방·침실'],['포세린 타일','#cfcfca','욕실·현관'],['블랙 알루미늄 창호','#2a2a2a','마당 쪽 창'],['라이트 그레이 외장재','#b9bbbc','외벽'],['간접조명','#fff2cf','천장']]
+ .map(m=>'<div class="mat"><div style="background:'+m[1]+'"></div><p><b>'+m[0]+'</b><span>'+m[2]+'</span></p></div>').join('');
+
+/* estimate */
+const price={floor:45000,wall:12000,ceil:10000,base:null};
+const inc={floor:true,wall:true,ceil:true,base:true};
+const IT=[['floor','바닥재','㎡'],['wall','벽지','㎡'],['ceil','천장지','㎡'],['base','걸레받이','m']];
+let E=null;
+function qty(){const hc=(+$('#ceil').value)/1000;let f=0,wl=0,b=0;rooms.forEach(r=>{f+=r.area;wl+=r.per*hc;b+=r.per});return{floor:f,ceil:f,wall:wl,base:b}}
+function calc(){
+ $('#ceilV').textContent=(+$('#ceil').value/1000).toFixed(2);const q=qty();
+ const rows=IT.map(([k,n,u])=>({k,n,u,q:Math.round(q[k]*100)/100,p:price[k],on:inc[k]}));
+ rows.forEach(r=>r.amt=r.on&&r.p!=null?Math.round(r.q*r.p):0);
+ const sup=rows.reduce((a,r)=>a+r.amt,0),pend=rows.filter(r=>r.on&&r.p==null).length,vat=Math.round(sup*.1);
+ E={rows,sup,pend,vat,tot:sup+vat,h:+$('#ceil').value};
+ $('#total').innerHTML=rows.filter(r=>r.on).map(r=>'<div class="row"><span>'+r.n+' '+fmt(r.q,2)+r.u+'</span><span>'+(r.p==null?'단가 미정':fmt(r.amt)+'원')+'</span></div>').join('')+
+  '<div class="row"><span>공급가액'+(pend?'<span class="tag">미정 '+pend+'건 제외</span>':'')+'</span><span>'+fmt(sup)+'원</span></div><div class="row"><span>부가세 (10%)</span><span>'+fmt(vat)+'원</span></div>'+
+  '<div class="row grand"><span>예상 총액</span><span>'+fmt(E.tot)+'원</span></div><small>연습용 단가 기준이며 문·창 면적은 공제하지 않았습니다. 방별 둘레를 각각 계산해 공통 벽이 중복 포함됩니다.</small>';
+}
+$('#items').innerHTML=IT.map(([k,n,u])=>'<label><input type="checkbox" data-k="'+k+'" checked> '+n+'<em>'+u+'</em></label>').join('');
+$('#items').querySelectorAll('input').forEach(c=>c.onchange=()=>{inc[c.dataset.k]=c.checked;calc()});
+$('#prices').innerHTML=IT.map(([k,n,u])=>'<tr><td>'+n+' (원/'+u+')</td><td><input type="number" data-k="'+k+'" value="'+(price[k]??'')+'" placeholder="미정" step="1000"></td></tr>').join('');
+$('#prices').querySelectorAll('input').forEach(i=>i.onchange=()=>{price[i.dataset.k]=i.value===''?null:+i.value;calc()});
+$('#ceil').oninput=calc;calc();
+$('#csv').onclick=()=>{const rows=[['항목','수량','단위','단가(원)','금액(원)'],...E.rows.filter(r=>r.on).map(r=>[r.n,r.q.toFixed(2),r.u,r.p??'미정',r.p==null?'미정':r.amt]),['공급가액','','','',E.sup],['부가세(10%)','','','',E.vat],['예상 총액','','','',E.tot]];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='견적서.csv';a.click()};
+function summary(){return '[예상 견적] 천장 '+(E.h/1000).toFixed(2)+'m / '+E.rows.filter(r=>r.on).map(r=>r.n+' '+fmt(r.q,2)+r.u+(r.p==null?'(단가 미정)':' '+fmt(r.amt)+'원')).join(', ')+' / 공급가액 '+fmt(E.sup)+'원'+(E.pend?'(미정 '+E.pend+'건 제외)':'')+' / 부가세 '+fmt(E.vat)+'원 / 총 '+fmt(E.tot)+'원'}
+
+/* contact */
+$('#form').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ const body='이름: '+f.name+'\n연락처: '+f.phone+'\n'+f.when+'\n'+f.mood+'\n요청: '+(f.note||'-')+'\n\n'+summary();
+ const list=JSON.parse(localStorage.getItem('inquiries')||'[]');list.push({at:new Date().toISOString(),body});localStorage.setItem('inquiries',JSON.stringify(list));
+ const m=$('#msg');m.style.display='block';
+ if(BRAND.email){m.textContent='메일 앱이 열립니다. 전송 버튼을 눌러 주세요.';location.href='mailto:'+BRAND.email+'?subject='+encodeURIComponent('['+BRAND.name+'] 상담 신청 - '+f.name)+'&body='+encodeURIComponent(body)}
+ else{navigator.clipboard?.writeText(body).catch(()=>{});m.textContent='신청 내용이 이 브라우저에 저장되고 복사되었어요. (운영자: 파일 상단 BRAND.email을 설정하면 메일로 바로 전송됩니다)\n\n'+body}
+ e.target.reset()};
+</script>
+</body>
+</html>
