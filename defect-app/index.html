@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>순회점검 결함 판정 도우미 · 신원티엠씨 제안 시안</title>
+<meta name="description" content="공동주택 순회점검 결함 심각도 1~5단계 판정 학습카드와 3단계 결함 재점검 우선순위 정리표">
+<style>
+:root{--ink:#17252f;--mute:#5f6f7a;--bg:#f3f6f8;--card:#fff;--line:#dbe3e8;--brand:#0f4c63;--brand2:#0b3a4c;--acc:#e0a526;
+--s1:#3a9d6f;--s2:#8bb84a;--s3:#e0a526;--s4:#e1752b;--s5:#cf3b3b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--brand)}
+header.top{background:var(--brand2);color:#fff;position:sticky;top:0;z-index:20}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.logo{font-weight:800;font-size:17px;letter-spacing:-.3px;margin-right:8px}
+.logo small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#cfe2ea;padding:8px 14px;border-radius:999px;font:inherit;font-size:14.5px;cursor:pointer}
+nav button.on{background:#fff;color:var(--brand2);font-weight:700}
+nav button:hover:not(.on){background:rgba(255,255,255,.12)}
+main{padding:24px 0 60px}
+section.page{display:none}section.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.25;margin:0 0 10px;letter-spacing:-1px}
+h2{font-size:21px;margin:0 0 12px}h3{margin:0 0 6px;font-size:17px}
+.lead{color:var(--mute);font-size:17px;max-width:720px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.btn{border:0;background:var(--brand);color:#fff;padding:11px 20px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:#fff4d6;color:#8a5b00;border:1px solid #f0d58a}
+.badge.blue{background:#e4f1f6;color:var(--brand);border-color:#b9d9e6}
+.notice{background:#fff8e6;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;font-size:14px;color:#6d4b00}
+.hero{background:linear-gradient(135deg,#0b3a4c,#14708f);color:#fff;border-radius:22px;padding:34px 28px;margin-bottom:20px}
+.hero .lead{color:#d7ecf3}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step b.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:14px}
+.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}.s5{background:var(--s5)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1000px){.levels{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.levels{grid-template-columns:1fr}}
+.lv{background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.lv.focus{border-color:var(--s3);box-shadow:0 0 0 3px rgba(224,165,38,.25)}
+.lv .art{background:#d9dde0;line-height:0}
+.lv .art svg{width:100%;height:auto}
+.lv .bd{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lv .hd{display:flex;align-items:center;gap:8px;font-weight:800}
+.lv .rng{font-size:13px;color:var(--brand);font-weight:700}
+.lv p{margin:0;font-size:14px}
+.lv .act{margin-top:auto;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#f0f4f6;color:#42535e;font-weight:700;white-space:nowrap;position:sticky;top:0}
+td.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto;max-height:560px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
+.scroll table{border:0}
+.sbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#e7edf0;min-width:120px}
+.sbar i{display:block;height:100%}
+.c-age{background:#4c8bd6}.c-size{background:#8a63d2}.c-loc{background:#2aa39a}.c-wor{background:#d9534f}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 0 10px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend .a::before{background:#4c8bd6}.legend .b::before{background:#8a63d2}.legend .c::before{background:#2aa39a}.legend .d::before{background:#d9534f}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi small{color:var(--mute)}.kpi div{font-size:24px;font-weight:800}
+.sliders{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px}
+@media(max-width:700px){.sliders{grid-template-columns:1fr}}
+.sliders label{font-size:14px;display:flex;justify-content:space-between}
+.sliders input[type=range]{width:100%}
+.formula{font-family:ui-monospace,Consolas,monospace;background:#0f2530;color:#d7f0ff;border-radius:10px;padding:10px 14px;font-size:13px;overflow-x:auto;white-space:pre}
+select,input[type=number],input[type=date]{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
+@media(max-width:860px){.form{grid-template-columns:repeat(2,1fr)}}
+.form label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+.qwrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:800px){.qwrap{grid-template-columns:1fr}}
+.qart{border-radius:14px;overflow:hidden;line-height:0;border:1px solid var(--line)}
+.qart svg{width:100%;height:auto}
+.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.choices button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 0;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+.choices button:hover:not(:disabled){border-color:var(--brand)}
+.choices button.ok{background:#e1f4e9;border-color:var(--s1)}
+.choices button.no{background:#fde4e4;border-color:var(--s5)}
+.progress{height:8px;background:#e5ebef;border-radius:5px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:var(--brand)}
+.fb{padding:12px 14px;border-radius:12px;font-size:14.5px;margin-bottom:12px}
+.fb.ok{background:#e8f6ee;border:1px solid #b6e0c7}.fb.no{background:#fdeceb;border:1px solid #f1bdbb}
+.facts{list-style:none;padding:0;margin:0 0 6px}
+.facts li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0;font-size:15px}
+.facts li span{color:var(--mute)}
+.status{padding:4px 6px;font-size:13px}
+tr.done td{opacity:.45}
+footer{color:var(--mute);font-size:12.5px;text-align:center;padding:20px 18px 40px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="logo">순회점검 결함 판정 도우미<small>신원티엠씨 제안 시안 · 해커톤 프로토타입</small></div>
+  <nav id="nav">
+    <button data-p="home" class="on">홈</button>
+    <button data-p="cards">① 판정 학습카드</button>
+    <button data-p="quiz">② 사진 퀴즈</button>
+    <button data-p="queue">③ 3단계 재점검 정리표</button>
+    <button data-p="rules">기준·한계</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="page on" id="home">
+  <div class="hero">
+    <span class="badge">해커톤 제안 시안</span>
+    <h1 style="margin-top:10px">순회 점검에서 찾은 결함,<br>같은 기준으로 판정하고 빠짐없이 재점검합니다</h1>
+    <p class="lead">공동주택·건물 시설관리 현장의 순회점검 결함을 1~5단계로 판정하는 기준을 카드와 퀴즈로 익히고, 3단계 결함의 재점검 순서를 근거와 함께 정렬해 보여 주는 웹앱입니다.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <button class="btn" style="background:#fff;color:#0b3a4c" data-go="cards">학습카드 보기</button>
+      <button class="btn ghost" style="color:#fff;border-color:#fff;background:transparent" data-go="queue">재점검 정리표 보기</button>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card step"><b class="n">1</b><div><h3>판정 학습카드</h3><p>균열·누수·부식·도장 박리를 1~5단계로 나눈 기준을 도식 이미지와 판정 포인트로 정리했어요.</p></div></div>
+    <div class="card step"><b class="n">2</b><div><h3>사진 퀴즈</h3><p>도식과 측정값을 보고 단계를 맞혀 보면서 판정 기준의 편차를 줄여요.</p></div></div>
+    <div class="card step"><b class="n">3</b><div><h3>3단계 재점검 정리표</h3><p>재점검 대상이 되는 3단계 결함을 정렬해요. 정렬 기준과 가중치는 화면에 그대로 공개해요.</p></div></div>
+  </div>
+
+  <div class="card">
+    <h2>왜 3단계인가</h2>
+    <p>1~2단계는 기록하며 관찰하고, 4~5단계는 전문가 확인과 즉시 조치로 이어져요. 3단계는 "지금 당장 급하진 않지만 방치하면 올라갈 수 있는" 구간이라 <b>어떤 결함을 먼저 다시 볼지</b> 판단이 갈리기 쉬워요. 이 앱은 그 판단 근거를 눈에 보이게 만드는 데 집중해요.</p>
+    <div class="notice" style="margin-top:10px">이 내용은 팀의 문제 가설이에요. 신원티엠씨 현장 인터뷰로 확인하기 전까지는 확정된 사실이 아니에요.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>신원티엠씨 (공개 정보 기준)</h2>
+      <ul style="margin:0;padding-left:18px">
+        <li>공동주택 위탁관리·시설관리·순회관리</li>
+        <li>건물 종합관리, 기계설비 성능점검 업무</li>
+      </ul>
+      <p style="font-size:13px;color:var(--mute);margin:10px 0 0">출처: 회사 홈페이지 swtmc.kr 소개 페이지. 이 앱은 회사의 공식 서비스가 아닌 제안 시안이에요.</p>
+    </div>
+    <div class="card">
+      <h2>시연 데이터</h2>
+      <p style="margin:0">모든 결함 데이터는 <span class="badge">예시 데이터</span>예요. 가상의 "예시 단지"를 기준으로 만들었고, 실제 단지·점검 기록과 관계가 없어요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="page" id="cards">
+  <h1 style="font-size:28px">결함 심각도 1~5단계 판정 학습카드</h1>
+  <p class="lead" style="margin-bottom:14px">결함 종류를 고르면 단계별 측정 기준, 판정 포인트, 조치 가이드를 볼 수 있어요.</p>
+  <div class="notice" style="margin-bottom:14px">단계 기준과 수치는 <b>팀이 정한 학습용 예시 기준</b>이에요. 신원티엠씨의 실제 기준이 아니고, 실제 판정은 자격을 갖춘 점검자와 현장 관리 기준을 따라야 해요. 이미지는 실제 사진이 아닌 도식이에요.</div>
+  <div class="tabs" id="ctabs"></div>
+  <div class="levels" id="levels"></div>
+  <div class="card" style="margin-top:18px">
+    <h2>단계를 올리는 요인</h2>
+    <p style="margin:0">측정값이 같아도 <b>지난 점검보다 커졌거나 진행 중</b>이면 판정 단계를 <b>1단계 올려서</b> 봐요(최대 5단계). 예) 균열 폭 0.2mm(2단계)가 지난달보다 늘었다면 3단계로 판정.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz">
+  <div class="card" id="quizBox"></div>
+  <div class="card"><h2>내 학습 기록</h2><div id="quizStat"></div></div>
+</section>
+
+<!-- QUEUE -->
+<section class="page" id="queue">
+  <h1 style="font-size:28px">3단계 결함 재점검 우선순위 정리표</h1>
+  <p class="lead" style="margin-bottom:12px">예시 단지의 3단계 결함을 점수순으로 정렬했어요. 정렬 기준과 가중치를 아래에서 직접 바꿔 볼 수 있어요. <span class="badge">예시 데이터</span></p>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>정렬 기준 (공개)</h2>
+    <div class="formula" id="formula"></div>
+    <div class="legend"><span class="a">경과일</span><span class="b">결함 크기</span><span class="c">위치 중요도</span><span class="d">악화 징후</span></div>
+    <div class="sliders" id="sliders"></div>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <label style="font-size:14px">기준일 <input type="date" id="refDate"></label>
+      <label style="font-size:14px">정렬 <select id="sortBy"><option value="score">우선순위 점수</option><option value="age">경과일</option><option value="size">결함 크기</option></select></label>
+      <label style="font-size:14px"><input type="checkbox" id="hideDone"> 재점검 완료 숨기기</label>
+      <button class="btn ghost sm" id="resetW">기본값으로</button>
+      <button class="btn ghost sm" id="resetData">상태 초기화</button>
+    </div>
+  </div>
+
+  <div class="scroll"><table id="qt"><thead><tr>
+    <th>순위</th><th>ID</th><th>위치</th><th>유형</th><th>측정값</th><th>발견일</th><th class="num">경과일</th><th>우선순위 점수</th><th>상태</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p style="font-size:13px;color:var(--mute)">점수 막대는 항목별 기여도를 색으로 나눠 보여 줘요. 동점이면 경과일이 긴 결함이 먼저예요.</p>
+
+  <div class="card" style="margin-top:18px">
+    <h2>결함 등록 (판정 학습 → 기록 연결)</h2>
+    <div class="form">
+      <label>유형<select id="fType"></select></label>
+      <label>위치<select id="fLoc"></select></label>
+      <label><span id="fMetricLbl">측정값</span><input type="number" step="0.01" min="0" id="fVal" value="0.4"></label>
+      <label>발견일<input type="date" id="fDate"></label>
+      <label style="flex-direction:row;align-items:center;gap:6px;grid-column:span 2"><input type="checkbox" id="fWor"> 지난 점검보다 커짐/진행 중</label>
+      <div style="grid-column:span 2;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div id="fSuggest" style="font-size:14px"></div>
+        <button class="btn sm" id="fAdd">등록</button>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--mute);margin:8px 0 0">제안 단계는 AI 판정이 아니라 학습카드의 기준표를 그대로 적용한 값이에요. 최종 단계는 점검자가 확인해야 해요. 3단계로 등록하면 위 표에 들어가요.</p>
+  </div>
+  <div class="card"><h2>3단계가 아닌 결함 (표 대상 아님)</h2><div id="others"></div></div>
+</section>
+
+<!-- RULES -->
+<section class="page" id="rules">
+  <div class="card"><h2>단계별 판정 기준표 (학습용 예시)</h2><div class="scroll" style="max-height:none"><table id="rtable"></table></div>
+    <p style="font-size:13px;color:var(--mute)">악화 중·진행 징후가 있으면 단계를 1단계 올려 판정해요(최대 5단계).</p></div>
+  <div class="card"><h2>위치 중요도 (정렬 점수에 반영)</h2><table id="ltable"></table></div>
+  <div class="card"><h2>한계와 약속</h2>
+    <ul style="margin:0;padding-left:18px">
+      <li>단계 기준, 수치, 위치 중요도, 가중치는 <b>팀이 정한 시연용 값</b>이며 신원티엠씨의 실제 기준이 아니에요.</li>
+      <li>결함 데이터 36건은 모두 <b>가상 예시 데이터</b>예요.</li>
+      <li>이 앱은 단계를 AI가 확정하지 않아요. 기준표를 적용한 제안과 정렬 도구예요. 실제 안전 판단은 자격을 갖춘 점검자의 몫이에요.</li>
+      <li>이미지는 실제 사진이 아닌 도식이에요. 실제 사진은 현장 촬영 후 사용 허가를 받아 교체해야 해요.</li>
+      <li>현장 불편(판정 편차, 재점검 순서 판단)은 가설이며 인터뷰로 확인할 예정이에요.</li>
+    </ul></div>
+</section>
+</main>
+<footer>순회점검 결함 판정 도우미 · 해커톤 프로토타입 · 신원티엠씨의 공식 서비스가 아닙니다</footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STAGE=['','경미','관찰','재점검 필요','보수 필요','긴급'];
+const ACT=['','다음 정기 순회 때 확인','사진·위치 기록 후 변화 추적','재점검 일정을 정하고 진행 여부 확인','보수 계획 수립, 전문가 확인','접근 제한 검토 및 즉시 책임자 보고'];
+const TYPES={
+ crack:{n:'균열',unit:'mm',lbl:'균열 폭(mm)',th:[0.1,0.3,0.5,1.0],max3:0.5,
+  pts:['머리카락 같은 미세균열. 마감 표면에 국한되고 길이가 짧아요.','눈에 띄지만 폭이 작아요. 위치를 표시하고 폭 변화를 추적해요.','폭이 커지는 구간이에요. 진행 여부와 누수 동반 여부를 확인하고 재점검 일정을 잡아요.','폭이 크고 길게 이어져요. 누수·백태 동반 여부를 확인하고 보수를 계획해요.','관통·단차·철근 노출이 의심돼요. 접근 제한과 책임자 보고가 우선이에요.']},
+ leak:{n:'누수',unit:'㎡',lbl:'젖음·얼룩 면적(㎡)',th:[0.1,0.5,1,3],max3:1,
+  pts:['마른 얼룩 자국이고 현재 젖어 있지 않아요.','작은 범위가 젖어 있고 원인 위치를 추정할 수 있어요.','범위가 넓고 반복돼요. 원인(배관·방수)을 확인하고 재점검해요.','넓은 범위에 마감 들뜸·곰팡이가 동반돼요. 원인 차단과 보수가 필요해요.','물이 떨어지거나 고여요. 전기·설비가 가까우면 즉시 차단하고 보고해요.']},
+ corr:{n:'부식(철재·배관)',unit:'%',lbl:'녹 발생 면적(%)',th:[5,15,30,50],max3:30,
+  pts:['표면 변색 정도이고 녹 가루가 없어요.','부분적으로 붉은 녹이 있고 단면 손실은 없어요.','녹 면적이 넓어지고 도막이 벗겨져요. 진행 속도를 확인하고 재점검해요.','녹 비늘 박리와 두께 감소가 의심돼요. 보수·교체를 계획해요.','단면 손실·누출·변형이 의심돼요. 사용 제한을 즉시 검토해요.']},
+ peel:{n:'도장 박리',unit:'㎡',lbl:'박리 면적(㎡)',th:[0.1,0.5,2,5],max3:2,
+  pts:['미세한 들뜸이나 색 바램이에요.','작은 조각이 벗겨지고 바탕 노출이 적어요.','박리 면적이 늘고 바탕이 드러나요. 수분 침투 우려가 있어 재점검해요.','넓은 박리·부풀음이 있고 낙하 가능성을 검토해야 해요.','마감재 낙하 위험이 커요. 통행을 제한하고 즉시 조치해요.']}
+};
+const LOCS={
+ struct:{n:'구조부(기둥·보·내력벽)',w:100,ex:['지하주차장 기둥','지하1층 내력벽','계단실 보']},
+ equip:{n:'기계·전기설비실',w:85,ex:['기계실 배관','전기실 천장','펌프실 바닥']},
+ common:{n:'공용 동선(계단·복도·주차장)',w:70,ex:['3층 복도 천장','계단실 벽','주차장 경사로']},
+ roof:{n:'옥상·외벽',w:60,ex:['옥상 방수층 주변','외벽 남측면','옥탑 외벽']},
+ unit:{n:'세대 외 부대시설',w:40,ex:['관리동 화장실','경비실','커뮤니티 탈의실']}};
+const TYPE_LOC={crack:['struct','common','roof'],leak:['common','equip','roof','unit'],corr:['equip','roof','common'],peel:['roof','common']};
+const bandOf=(t,v)=>{const th=TYPES[t].th;let s=1;th.forEach(x=>{if(v>=x)s++});return s};
+const finalStage=(t,v,wor)=>Math.min(5,bandOf(t,v)+(wor?1:0));
+const rangeText=(t,l)=>{const T=TYPES[t],th=T.th,u=T.unit;const f=x=>String(x);
+ if(l===1)return '< '+f(th[0])+u; if(l===5)return '≥ '+f(th[3])+u; return f(th[l-2])+' ~ '+f(th[l-1])+u};
+
+/* ---------- procedural diagram art ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function art(type,level,seed=1,uid='a'){
+ const R=rng(seed*97+level*13+type.length*7),W=240,H=160;let g='';
+ const bg=`<defs><filter id="n${uid}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${seed%50}"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .18 0"/></filter>
+ <radialGradient id="rg${uid}"><stop offset="0" stop-color="#6b5a3a" stop-opacity=".75"/><stop offset="1" stop-color="#6b5a3a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ced1"/><stop offset=".5" stop-color="#e8ebed"/><stop offset="1" stop-color="#aab1b5"/></linearGradient></defs>`;
+ let base=`<rect width="${W}" height="${H}" fill="${type==='peel'?'#e9e4d8':'#cfd2d3'}"/><rect width="${W}" height="${H}" filter="url(#n${uid})"/>`;
+ if(type==='crack'){
+  const sw=[.5,1.1,2,3.4,5.2][level-1],len=[40,70,110,160,200][level-1];
+  let x=30+R()*30,y=20+R()*20,d=`M${x} ${y}`;const steps=Math.round(len/12);
+  for(let i=0;i<steps;i++){x+=6+R()*8;y+=len/steps*0.8+R()*6-2;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}
+  g+=`<path d="${d}" stroke="#2a2a2a" stroke-width="${sw}" fill="none" stroke-linejoin="round"/>`;
+  if(level>=3){let bx=x*0.6,by=y*0.55;g+=`<path d="M${bx} ${by} l${14+R()*10} ${10+R()*8} l${6} ${12}" stroke="#2a2a2a" stroke-width="${sw*.6}" fill="none"/>`}
+  if(level>=4){g+=`<path d="M${x*0.4} ${y*0.3} l-${18} ${14} l-${8} ${16}" stroke="#2a2a2a" stroke-width="${sw*.5}" fill="none"/><ellipse cx="${x*0.55}" cy="${y*0.5}" rx="12" ry="22" fill="#b89b52" opacity=".28"/>`}
+  if(level===5){g+=`<polygon points="${x-18},${y-30} ${x+8},${y-36} ${x+18},${y-12} ${x-6},${y-6}" fill="#4a4a46"/><path d="M${x-14} ${y-26} l18 2 M${x-10} ${y-18} l20 3" stroke="#9a5a2a" stroke-width="2"/>`}
+ }
+ if(type==='leak'){
+  const r=[8,18,34,56,80][level-1];
+  g+=`<ellipse cx="${W*.5+R()*20-10}" cy="${H*.35}" rx="${r*1.25}" ry="${r}" fill="url(#rg${uid})"/>`;
+  g+=`<ellipse cx="${W*.5}" cy="${H*.35}" rx="${r*.8}" ry="${r*.62}" fill="#6b5a3a" opacity="${level>=3?.38:.2}"/>`;
+  if(level>=4){for(let i=0;i<7;i++)g+=`<circle cx="${W*.5+(R()-.5)*r*2}" cy="${H*.35+(R()-.5)*r}" r="${2+R()*3}" fill="#2d4a2a" opacity=".5"/>`}
+  if(level===5){g+=`<path d="M120 ${H*.35+r*.6} v50" stroke="#5aa0d8" stroke-width="3"/><circle cx="120" cy="${H*.35+r*.6+54}" r="4" fill="#5aa0d8"/><ellipse cx="120" cy="150" rx="46" ry="7" fill="#5aa0d8" opacity=".6"/>`}
+ }
+ if(type==='corr'){
+  base=`<rect width="${W}" height="${H}" fill="#cfd2d3"/><rect width="${W}" height="${H}" filter="url(#n${uid})"/>`;
+  g+=`<rect x="0" y="52" width="${W}" height="56" fill="url(#pg${uid})"/><rect x="0" y="52" width="${W}" height="3" fill="#8f979b"/><rect x="0" y="105" width="${W}" height="3" fill="#8f979b"/>`;
+  const cov=[.04,.1,.22,.42,.65][level-1],n=Math.round(cov*60);
+  for(let i=0;i<n;i++){const cx=R()*W,cy=54+R()*52,r=2+R()*(4+level*2);g+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${r}" ry="${r*.7}" fill="${level<3?'#b5683a':'#8a4a22'}" opacity=".85"/>`}
+  if(level>=4)for(let i=0;i<6;i++)g+=`<rect x="${R()*(W-14)}" y="${54+R()*40}" width="${8+R()*8}" height="${4+R()*4}" fill="#5c3418" transform="rotate(${R()*40-20})"/>`;
+  if(level===5)g+=`<circle cx="120" cy="80" r="7" fill="#111"/><path d="M120 87 v30" stroke="#5aa0d8" stroke-width="3"/>`;
+ }
+ if(type==='peel'){
+  const a=[.03,.08,.2,.4,.62][level-1],n=Math.round(2+level*3);
+  for(let i=0;i<n;i++){const cx=R()*W,cy=R()*H,r=(8+R()*28)*Math.sqrt(a*4)*(level>2?1.4:1);
+   let p='';for(let k=0;k<9;k++){const ang=k/9*Math.PI*2,rr=r*(.6+R()*.7);p+=(k?'L':'M')+(cx+Math.cos(ang)*rr).toFixed(1)+' '+(cy+Math.sin(ang)*rr*.8).toFixed(1)}
+   g+=`<path d="${p}Z" fill="#9aa0a3" stroke="#d6cbb2" stroke-width="2"/>`;
+   if(level>=4&&i%3===0)g+=`<path d="${p}Z" fill="#c9bfa3" opacity=".55" transform="translate(4 5)"/>`}
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${TYPES[type].n} ${level}단계 도식">${bg}${base}${g}</svg>`;
+}
+
+/* ---------- nav ---------- */
+function go(p){$$('section.page').forEach(s=>s.classList.toggle('on',s.id===p));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));scrollTo(0,0);if(p==='queue')renderQueue();if(p==='quiz')startQuizIfNeeded();location.hash=p}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ---------- cards ---------- */
+let curType='crack';
+function renderCards(){
+ $('#ctabs').innerHTML=Object.entries(TYPES).map(([k,t])=>`<button class="${k===curType?'on':''}" data-t="${k}">${t.n}</button>`).join('');
+ $$('#ctabs button').forEach(b=>b.onclick=()=>{curType=b.dataset.t;renderCards()});
+ const T=TYPES[curType];
+ $('#levels').innerHTML=[1,2,3,4,5].map(l=>`<div class="lv ${l===3?'focus':''}"><div class="art">${art(curType,l,11,'c'+l)}</div><div class="bd">
+  <div class="hd"><span class="pill s${l}">${l}</span>${STAGE[l]}${l===3?' <span class="badge">정리표 대상</span>':''}</div>
+  <div class="rng">${T.lbl.replace(/\(.*\)/,'')} ${rangeText(curType,l)}</div>
+  <p>${T.pts[l-1]}</p><div class="act">조치: ${ACT[l]}</div></div></div>`).join('');
+}
+
+/* ---------- quiz ---------- */
+let Q={cases:[],i:0,score:0,done:false,answered:false,log:[]};
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}}
+function newCase(){
+ const types=Object.keys(TYPES),t=types[Math.floor(Math.random()*4)],T=TYPES[t];
+ const target=1+Math.floor(Math.random()*5);
+ let wor=Math.random()<0.3&&target>1;const baseL=wor?target-1:target;
+ const lo=baseL===1?0.02*T.th[0]*5:T.th[baseL-2],hi=baseL===5?T.th[3]*1.8:T.th[baseL-1];
+ let v=lo+(hi-lo)*(0.15+Math.random()*0.7);v=T.unit==='%'?Math.round(v):Math.round(v*100)/100;
+ if(bandOf(t,v)!==baseL){v=baseL===1?T.th[0]*0.5:(lo+hi)/2;v=T.unit==='%'?Math.round(v):Math.round(v*100)/100}
+ const lk=TYPE_LOC[t][Math.floor(Math.random()*TYPE_LOC[t].length)];
+ return{t,v,wor,loc:LOCS[lk].ex[Math.floor(Math.random()*3)],ans:finalStage(t,v,wor),band:bandOf(t,v),seed:Math.floor(Math.random()*1000)};
+}
+function startQuiz(){Q={cases:Array.from({length:10},newCase),i:0,score:0,done:false,answered:false,log:[]};renderQuiz()}
+function startQuizIfNeeded(){if(!Q.cases.length)startQuiz()}
+function renderQuiz(){
+ const box=$('#quizBox');
+ if(Q.done){
+  const wrong=Q.log.filter(x=>!x.ok);
+  box.innerHTML=`<h2>결과: ${Q.score} / ${Q.cases.length}</h2><p>${Q.score>=8?'기준을 잘 이해하고 있어요.':Q.score>=5?'헷갈리는 구간을 한 번 더 복습해 보세요.':'학습카드를 다시 보고 도전해 보세요.'}</p>
+  ${wrong.length?`<h3>틀린 문제 복습</h3><table><thead><tr><th>유형</th><th>측정값</th><th>내 답</th><th>정답</th></tr></thead><tbody>${wrong.map(x=>`<tr><td>${TYPES[x.c.t].n}</td><td>${x.c.v}${TYPES[x.c.t].unit}${x.c.wor?' · 악화 중':''}</td><td>${x.pick}단계</td><td><b>${x.c.ans}단계</b></td></tr>`).join('')}</tbody></table>`:'<p>전부 맞혔어요!</p>'}
+  <div style="margin-top:14px"><button class="btn" id="again">다시 풀기</button> <button class="btn ghost" data-go2="cards">학습카드 보기</button></div>`;
+  $('#again').onclick=startQuiz;$('[data-go2]').onclick=()=>go('cards');renderStat();return;}
+ const c=Q.cases[Q.i],T=TYPES[c.t];
+ box.innerHTML=`<div class="progress"><i style="width:${Q.i/Q.cases.length*100}%"></i></div>
+ <div style="display:flex;justify-content:space-between"><b>문제 ${Q.i+1} / ${Q.cases.length}</b><span>점수 ${Q.score}</span></div>
+ <div class="qwrap" style="margin-top:12px"><div class="qart">${art(c.t,c.band,c.seed,'q')}<div style="padding:8px 12px;font-size:12px;color:#777;background:#fff;line-height:1.4">도식 이미지 (실제 사진 아님)</div></div>
+ <div><ul class="facts"><li><span>결함 유형</span>${T.n}</li><li><span>위치</span>${c.loc}</li><li><span>${T.lbl.replace(/\(.*\)/,'')}</span><b>${c.v}${T.unit}</b></li><li><span>지난 점검 대비</span>${c.wor?'<b style="color:#c0392b">커졌음(진행 중)</b>':'변화 없음'}</li></ul>
+ <p style="margin:8px 0 0;font-weight:700">몇 단계로 판정할까요?</p>
+ <div class="choices" id="ch">${[1,2,3,4,5].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div>
+ <div id="fb"></div></div></div>`;
+ $$('#ch button').forEach(b=>b.onclick=()=>answer(+b.dataset.n));
+}
+function answer(n){
+ if(Q.answered)return;Q.answered=true;const c=Q.cases[Q.i],T=TYPES[c.t],ok=n===c.ans;if(ok)Q.score++;
+ Q.log.push({c,pick:n,ok});
+ const st=lsGet('quizStat',{});st[c.t]=st[c.t]||{ok:0,all:0};st[c.t].all++;if(ok)st[c.t].ok++;lsSet('quizStat',st);
+ $$('#ch button').forEach(b=>{b.disabled=true;const k=+b.dataset.n;if(k===c.ans)b.classList.add('ok');else if(k===n)b.classList.add('no')});
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'정답!':'아쉬워요.'}</b> 측정값 ${c.v}${T.unit}은(는) ${T.n} 기준 <b>${c.band}단계</b>(${rangeText(c.t,c.band)})예요.${c.wor?` 지난 점검보다 커졌으므로 1단계를 올려 <b>${c.ans}단계</b>로 판정해요.`:` 진행 징후가 없어 그대로 <b>${c.ans}단계</b>예요.`}<br><span style="color:var(--mute)">${T.pts[c.ans-1]}</span></div>
+ <button class="btn" id="nx">${Q.i===Q.cases.length-1?'결과 보기':'다음 문제'}</button>`;
+ $('#nx').onclick=()=>{Q.answered=false;if(Q.i===Q.cases.length-1){Q.done=true}else Q.i++;renderQuiz()};
+}
+function renderStat(){const st=lsGet('quizStat',{});const rows=Object.entries(TYPES).map(([k,t])=>{const s=st[k]||{ok:0,all:0};const p=s.all?Math.round(s.ok/s.all*100):null;return `<tr><td>${t.n}</td><td class="num">${s.all}문제</td><td class="num">${p===null?'-':p+'%'}</td><td style="width:40%"><div class="sbar"><i style="width:${p||0}%;background:var(--brand)"></i></div></td></tr>`}).join('');
+ $('#quizStat').innerHTML=`<table><thead><tr><th>유형</th><th class="num">푼 문제</th><th class="num">정답률</th><th></th></tr></thead><tbody>${rows}</tbody></table><p style="font-size:13px;color:var(--mute);margin:8px 0 0">이 브라우저에만 저장돼요.</p>`}
+
+/* ---------- data ---------- */
+const BASE='2026-12-01';
+const dayMs=864e5;
+const addDays=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const diffDays=(a,b)=>Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/dayMs);
+function genData(){
+ const R=rng(20261201),out=[];const types=['crack','leak','corr','peel'];
+ const bld=['101동','102동','103동','104동','관리동','지하주차장'];
+ for(let i=0;i<30;i++){
+  const t=types[i%4],T=TYPES[t];const wor=R()<.3;const baseL=wor?2:3;
+  const lo=T.th[baseL-2],hi=T.th[baseL-1];let v=lo+(hi-lo)*(.1+R()*.8);v=T.unit==='%'?Math.round(v):Math.round(v*100)/100;
+  const lk=TYPE_LOC[t][Math.floor(R()*TYPE_LOC[t].length)];
+  out.push({id:'D-'+String(i+1).padStart(3,'0'),t,v,wor,lk,loc:bld[Math.floor(R()*bld.length)]+' '+LOCS[lk].ex[Math.floor(R()*3)],date:addDays(BASE,-(5+Math.floor(R()*190))),status:'open',seed:i+3});
+ }
+ const extra=[['crack',0.06,0],['leak',0.3,0],['corr',3,0],['peel',3.4,0],['crack',0.7,0],['leak',4.2,1]];
+ extra.forEach(([t,v,w],k)=>{const lk=TYPE_LOC[t][k%TYPE_LOC[t].length];out.push({id:'D-'+String(31+k).padStart(3,'0'),t,v,wor:!!w,lk,loc:bld[k%6]+' '+LOCS[lk].ex[k%3],date:addDays(BASE,-(3+k*17)),status:'open',seed:50+k})});
+ return out;
+}
+let DATA=genData();
+const saved=lsGet('defectState',null);
+function applySaved(){if(!saved)return;Object.entries(saved.status||{}).forEach(([id,s])=>{const d=DATA.find(x=>x.id===id);if(d)d.status=s});(saved.added||[]).forEach(a=>DATA.push(a))}
+applySaved();
+function persist(){const status={};DATA.forEach(d=>status[d.id]=d.status);const added=DATA.filter(d=>d.added);lsSet('defectState',{status,added})}
+
+/* ---------- queue ---------- */
+const W0={age:30,size:30,loc:25,wor:15};let W={...W0};
+const LIM_AGE=180;
+function norm(d,ref){
+ const age=Math.max(0,diffDays(ref,d.date));
+ const T=TYPES[d.t];
+ return{age,ageN:Math.min(age/LIM_AGE,1)*100,sizeN:Math.min(d.v/T.max3,1)*100,locN:LOCS[d.lk].w,worN:d.wor?100:0};
+}
+function score(d,ref){const n=norm(d,ref),s=W.age+W.size+W.loc+W.wor||1;
+ const c={age:W.age*n.ageN/s,size:W.size*n.sizeN/s,loc:W.loc*n.locN/s,wor:W.wor*n.worN/s};
+ return{...n,c,total:c.age+c.size+c.loc+c.wor}}
+function renderSliders(){
+ const defs=[['age','경과일','발견 후 지난 날짜(180일 이상이면 만점)'],['size','결함 크기','3단계 상한 대비 측정값 비율'],['loc','위치 중요도','위치 종류별 점수(기준·한계 탭)'],['wor','악화 징후','지난 점검보다 커졌으면 100']];
+ $('#sliders').innerHTML=defs.map(([k,n,h])=>`<div><label><span>${n} 가중치 <small style="color:var(--mute)">${h}</small></span><b id="wv${k}">${W[k]}</b></label><input type="range" min="0" max="100" value="${W[k]}" data-k="${k}"></div>`).join('');
+ $$('#sliders input').forEach(i=>i.oninput=()=>{W[i.dataset.k]=+i.value;$('#wv'+i.dataset.k).textContent=i.value;renderQueue()});
+}
+function renderQueue(){
+ const ref=$('#refDate').value||BASE;
+ const s=W.age+W.size+W.loc+W.wor||1;const p=k=>(W[k]/s*100).toFixed(0);
+ $('#formula').textContent=`점수(0~100) = 경과일 ${p('age')}% × (경과일÷180일)
+          + 결함크기 ${p('size')}% × (측정값÷3단계 상한)
+          + 위치 ${p('loc')}% × 위치중요도(40~100)
+          + 악화징후 ${p('wor')}% × (커짐=100, 아님=0)
+동점이면 경과일이 긴 결함 먼저`;
+ const sort=$('#sortBy').value,hide=$('#hideDone').checked;
+ let rows=DATA.filter(d=>finalStage(d.t,d.v,d.wor)===3).map(d=>({d,s:score(d,ref)}));
+ const open=rows.filter(r=>r.d.status!=='done');
+ rows.sort((a,b)=>{const da=a.d.status==='done',db=b.d.status==='done';if(da!==db)return da?1:-1;
+  const k=sort==='age'?b.s.age-a.s.age:sort==='size'?b.s.sizeN-a.s.sizeN:b.s.total-a.s.total;return k||b.s.age-a.s.age});
+ if(hide)rows=rows.filter(r=>r.d.status!=='done');
+ let rank=0;
+ $('#qt tbody').innerHTML=rows.map(r=>{const d=r.d,T=TYPES[d.t],done=d.status==='done';if(!done)rank++;const c=r.s.c,tot=r.s.total||1;
+  return `<tr class="${done?'done':''}"><td>${done?'-':rank}</td><td>${d.id}</td><td>${d.loc}<br><small style="color:var(--mute)">${LOCS[d.lk].n}</small></td><td>${T.n}</td><td>${d.v}${T.unit}${d.wor?'<br><small style="color:#c0392b">커짐</small>':''}</td><td>${d.date}</td><td class="num">${r.s.age}일</td>
+  <td><b>${r.s.total.toFixed(0)}</b><div class="sbar" title="경과일 ${c.age.toFixed(0)} · 크기 ${c.size.toFixed(0)} · 위치 ${c.loc.toFixed(0)} · 악화 ${c.wor.toFixed(0)}"><i class="c-age" style="width:${c.age}%"></i><i class="c-size" style="width:${c.size}%"></i><i class="c-loc" style="width:${c.loc}%"></i><i class="c-wor" style="width:${c.wor}%"></i></div></td>
+  <td><select class="status" data-id="${d.id}"><option value="open"${d.status==='open'?' selected':''}>미조치</option><option value="sched"${d.status==='sched'?' selected':''}>재점검 예정</option><option value="done"${d.status==='done'?' selected':''}>재점검 완료</option></select></td></tr>`}).join('')||'<tr><td colspan="9">표시할 결함이 없어요.</td></tr>';
+ $$('.status').forEach(s=>s.onchange=()=>{DATA.find(x=>x.id===s.dataset.id).status=s.value;persist();renderQueue()});
+ const oldest=open.length?Math.max(...open.map(r=>r.s.age)):0;
+ $('#kpis').innerHTML=`<div class="kpi"><small>3단계 결함</small><div>${rows.length?DATA.filter(d=>finalStage(d.t,d.v,d.wor)===3).length:0}건</div></div><div class="kpi"><small>재점검 대기(미조치·예정)</small><div>${open.length}건</div></div><div class="kpi"><small>가장 오래된 대기</small><div>${oldest}일</div></div><div class="kpi"><small>재점검 예정 지정</small><div>${open.filter(r=>r.d.status==='sched').length}건</div></div>`;
+ const others=DATA.filter(d=>finalStage(d.t,d.v,d.wor)!==3);
+ $('#others').innerHTML=others.length?`<table><thead><tr><th>ID</th><th>위치</th><th>유형</th><th>측정값</th><th>단계</th></tr></thead><tbody>${others.map(d=>{const st=finalStage(d.t,d.v,d.wor);return `<tr><td>${d.id}</td><td>${d.loc}</td><td>${TYPES[d.t].n}</td><td>${d.v}${TYPES[d.t].unit}${d.wor?' · 커짐':''}</td><td><span class="pill s${st}">${st}</span> ${STAGE[st]}</td></tr>`}).join('')}</tbody></table>`:'없음';
+}
+function initQueueControls(){
+ $('#refDate').value=BASE;$('#fDate').value=BASE;
+ $('#refDate').onchange=renderQueue;$('#sortBy').onchange=renderQueue;$('#hideDone').onchange=renderQueue;
+ $('#resetW').onclick=()=>{W={...W0};renderSliders();renderQueue()};
+ $('#resetData').onclick=()=>{DATA=genData();lsDel('defectState');renderQueue()};
+ $('#fType').innerHTML=Object.entries(TYPES).map(([k,t])=>`<option value="${k}">${t.n}</option>`).join('');
+ const fill=()=>{const t=$('#fType').value;$('#fLoc').innerHTML=Object.entries(LOCS).map(([k,l])=>`<option value="${k}">${l.n}</option>`).join('');$('#fMetricLbl').textContent=TYPES[t].lbl;sug()};
+ const sug=()=>{const t=$('#fType').value,v=+$('#fVal').value||0,w=$('#fWor').checked,st=finalStage(t,v,w);$('#fSuggest').innerHTML=`제안 단계 <span class="pill s${st}">${st}</span> <b>${STAGE[st]}</b>`+(st===3?' · 정리표에 들어가요':'')};
+ $('#fType').onchange=fill;$('#fVal').oninput=sug;$('#fWor').onchange=sug;fill();
+ $('#fAdd').onclick=()=>{const t=$('#fType').value,v=+$('#fVal').value||0,w=$('#fWor').checked,lk=$('#fLoc').value;
+  const id='D-'+String(DATA.length+1).padStart(3,'0');DATA.push({id,t,v,wor:w,lk,loc:'직접 등록 '+LOCS[lk].n,date:$('#fDate').value||BASE,status:'open',seed:DATA.length+5,added:true});persist();renderQueue()};
+}
+
+/* ---------- rules ---------- */
+function renderRules(){
+ $('#rtable').innerHTML=`<thead><tr><th>유형·측정 항목</th>${[1,2,3,4,5].map(l=>`<th><span class="pill s${l}">${l}</span> ${STAGE[l]}</th>`).join('')}</tr></thead><tbody>${Object.entries(TYPES).map(([k,t])=>`<tr><td><b>${t.n}</b><br><small>${t.lbl}</small></td>${[1,2,3,4,5].map(l=>`<td>${rangeText(k,l)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ $('#ltable').innerHTML=`<thead><tr><th>위치 종류</th><th class="num">중요도 점수</th></tr></thead><tbody>${Object.values(LOCS).map(l=>`<tr><td>${l.n}</td><td class="num">${l.w}</td></tr>`).join('')}</tbody>`;
+}
+
+renderCards();renderStat();renderSliders();initQueueControls();renderQueue();renderRules();
+const h=location.hash.slice(1);if(['cards','quiz','queue','rules'].includes(h))go(h);
+</script>
+</body>
+</html>
